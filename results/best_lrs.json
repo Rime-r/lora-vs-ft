@@ -10,5 +10,11 @@
  "resnet50|flowers102|1.0|full": 0.001,
  "resnet50|eurosat|0.01|linear": 0.01,
  "resnet50|eurosat|0.01|lora": 0.001,
- "resnet50|eurosat|0.01|full": 0.001
+ "resnet50|eurosat|0.01|full": 0.001,
+ "vit_base_patch16_224|pets_binary|0.01|linear": 0.01,
+ "vit_base_patch16_224|pets_binary|0.01|lora": 0.0003,
+ "vit_base_patch16_224|pets_binary|0.01|full": 3e-05,
+ "resnet50|pets_binary|0.01|linear": 0.03,
+ "resnet50|pets_binary|0.01|lora": 0.003,
+ "resnet50|pets_binary|0.01|full": 0.001
 }

@@ -31,7 +31,7 @@ import torchvision
 import timm
 from torch.utils.data import DataLoader, Subset
 
-DEFAULT_EPOCHS = {"flowers102": 30, "pets": 20, "eurosat": 10}
+DEFAULT_EPOCHS = {"flowers102": 30, "pets": 20, "pets_binary": 20, "eurosat": 10}
 
 FIELDS = [
     "run_id", "label", "timestamp", "model", "dataset", "fraction", "method", "seed",
@@ -47,7 +47,7 @@ FIELDS = [
 def parse_args():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--model", default="vit_base_patch16_224", help="any timm model name")
-    p.add_argument("--dataset", default="flowers102", choices=["flowers102", "pets", "eurosat"])
+    p.add_argument("--dataset", default="flowers102", choices=["flowers102", "pets", "pets_binary", "eurosat"])
     p.add_argument("--method", default="lora", choices=["linear", "lora", "full"])
     p.add_argument("--fraction", type=float, default=1.0, help="share of the training split to use")
     p.add_argument("--seed", type=int, default=0)
@@ -287,6 +287,16 @@ def build_datasets(args, train_tf, eval_tf):
         targets = get_targets(tr)
         tr_idx, va_idx = stratified_split(targets, [0.85, 0.15], args.split_seed)
         return tr, tr_eval, tr_idx, targets, Subset(tr_eval, va_idx), test, 37
+
+    if args.dataset == "pets_binary":  # cat vs dog: the 37 breeds grouped into 2 classes
+        D = torchvision.datasets.OxfordIIITPet
+        kw = dict(target_types="binary-category", download=True)
+        tr = D(root, split="trainval", transform=train_tf, **kw)
+        tr_eval = D(root, split="trainval", transform=eval_tf, **kw)
+        test = D(root, split="test", transform=eval_tf, **kw)
+        targets = list(tr._bin_labels)
+        tr_idx, va_idx = stratified_split(targets, [0.85, 0.15], args.split_seed)
+        return tr, tr_eval, tr_idx, targets, Subset(tr_eval, va_idx), test, 2
 
     if args.dataset == "eurosat":
         D = torchvision.datasets.EuroSAT

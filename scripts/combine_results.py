@@ -22,7 +22,7 @@ import numpy as np
 import pandas as pd
 
 MODEL = {"vit_base_patch16_224": "ViT-B/16", "resnet50": "ResNet-50", "PekingU/rtdetr_r18vd": "RT-DETR-R18"}
-DATASET = {"flowers102": "Flowers-102", "eurosat": "EuroSAT", "pets": "Oxford Pets", "voc07": "Pascal VOC 2007"}
+DATASET = {"flowers102": "Flowers-102", "eurosat": "EuroSAT", "pets": "Oxford Pets", "pets_binary": "Cats vs dogs (Oxford Pets)", "voc07": "Pascal VOC 2007"}
 METHOD = {"linear": "Linear probe", "head": "Head only", "lora": "LoRA", "full": "Full fine-tuning"}
 METHOD_ORDER = {"linear": 0, "head": 0, "lora": 1, "full": 2}
 TASK = {

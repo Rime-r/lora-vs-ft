@@ -6,6 +6,12 @@ Mean ± standard deviation over seeds. Accuracy or mAP: top-1 accuracy (classifi
 
 | Task | Model | Dataset | Data (%) | Method | LoRA rank | Accuracy or mAP (%) | Macro-F1 or mAP@0.5 (%) | Forgetting (pts) | Forgetting, BN stats restored (pts) | Trainable (%) | Peak memory (GB) | Time per epoch (s) | Training time per run (min) | Seeds |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Classification | ResNet-50 | Cats vs dogs (Oxford Pets) | 1 | Linear probe | – | 99.05 ± 0.44 | 98.90 ± 0.51 | 0.01 ± 0.01 | – | 0.02 | 0.83 | – | 0.77 | 3 |
+| Classification | ResNet-50 | Cats vs dogs (Oxford Pets) | 1 | LoRA | 16 | 98.58 ± 0.52 | 98.37 ± 0.60 | 16.79 ± 7.11 | – | 5.02 | 2.58 | 0.24 | 5.90 | 3 |
+| Classification | ResNet-50 | Cats vs dogs (Oxford Pets) | 1 | Full fine-tuning | – | 92.80 ± 3.34 | 91.24 ± 4.59 | 25.41 ± 9.49 | 54.87 ± 22.06 | 100.00 | 1.83 | 0.23 | 5.21 | 3 |
+| Classification | ResNet-50 | Cats vs dogs (Oxford Pets) | 100 | Linear probe | – | 99.86 ± 0.03 | 99.84 ± 0.03 | 0.01 ± 0.01 | – | 0.02 | 0.83 | – | 0.78 | 3 |
+| Classification | ResNet-50 | Cats vs dogs (Oxford Pets) | 100 | LoRA | 16 | 99.77 ± 0.21 | 99.74 ± 0.24 | 20.63 ± 5.59 | – | 5.02 | 4.43 | 7.73 | 3.16 | 3 |
+| Classification | ResNet-50 | Cats vs dogs (Oxford Pets) | 100 | Full fine-tuning | – | 99.43 ± 0.11 | 99.35 ± 0.13 | 23.83 ± 8.24 | 62.13 ± 10.76 | 100.00 | 3.30 | 6.34 | 2.60 | 3 |
 | Classification | ResNet-50 | EuroSAT | 1 | Linear probe | – | 87.14 ± 0.80 | 86.45 ± 0.73 | 0.00 ± 0.00 | – | 0.09 | 0.83 | – | 0.79 | 3 |
 | Classification | ResNet-50 | EuroSAT | 1 | LoRA | 16 | 88.55 ± 0.91 | 88.25 ± 0.89 | 39.96 ± 1.30 | – | 5.09 | 4.43 | 0.58 | 8.61 | 3 |
 | Classification | ResNet-50 | EuroSAT | 1 | Full fine-tuning | – | 87.89 ± 0.98 | 87.48 ± 1.06 | 63.35 ± 0.77 | 66.72 ± 1.86 | 100.00 | 3.30 | 0.53 | 5.62 | 3 |
@@ -15,6 +21,12 @@ Mean ± standard deviation over seeds. Accuracy or mAP: top-1 accuracy (classifi
 | Classification | ResNet-50 | Flowers-102 | 100 | Linear probe | – | 82.39 ± 0.28 | 81.45 ± 0.31 | -0.01 ± 0.01 | – | 0.88 | 0.83 | – | 0.64 | 3 |
 | Classification | ResNet-50 | Flowers-102 | 100 | LoRA | 16 | 89.54 ± 0.21 | 89.14 ± 0.14 | 36.35 ± 2.57 | – | 5.84 | 4.43 | 2.93 | 2.81 | 3 |
 | Classification | ResNet-50 | Flowers-102 | 100 | Full fine-tuning | – | 90.45 ± 0.80 | 90.06 ± 0.56 | 34.49 ± 0.46 | 63.90 ± 0.78 | 100.00 | 3.30 | 2.44 | 2.20 | 3 |
+| Classification | ViT-B/16 | Cats vs dogs (Oxford Pets) | 1 | Linear probe | – | 98.62 ± 1.01 | 98.43 ± 1.15 | 0.00 ± 0.00 | – | 0.00 | 0.70 | – | 0.67 | 3 |
+| Classification | ViT-B/16 | Cats vs dogs (Oxford Pets) | 1 | LoRA | 16 | 99.37 ± 0.07 | 99.28 ± 0.08 | 0.66 ± 0.48 | – | 1.03 | 2.33 | 0.24 | 6.72 | 3 |
+| Classification | ViT-B/16 | Cats vs dogs (Oxford Pets) | 1 | Full fine-tuning | – | 98.62 ± 0.48 | 98.40 ± 0.56 | 7.00 ± 3.04 | – | 100.00 | 3.66 | 0.26 | 6.11 | 3 |
+| Classification | ViT-B/16 | Cats vs dogs (Oxford Pets) | 100 | Linear probe | – | 99.87 ± 0.07 | 99.85 ± 0.08 | 0.03 ± 0.05 | – | 0.00 | 0.70 | – | 0.76 | 3 |
+| Classification | ViT-B/16 | Cats vs dogs (Oxford Pets) | 100 | LoRA | 16 | 99.93 ± 0.06 | 99.92 ± 0.06 | 0.90 ± 0.46 | – | 1.03 | 4.25 | 9.17 | 3.62 | 3 |
+| Classification | ViT-B/16 | Cats vs dogs (Oxford Pets) | 100 | Full fine-tuning | – | 99.90 ± 0.02 | 99.89 ± 0.02 | 5.43 ± 0.23 | – | 100.00 | 5.90 | 10.99 | 4.17 | 3 |
 | Classification | ViT-B/16 | EuroSAT | 1 | Linear probe | – | 88.17 ± 0.64 | 87.54 ± 0.72 | 0.00 ± 0.00 | – | 0.01 | 0.70 | – | 0.77 | 3 |
 | Classification | ViT-B/16 | EuroSAT | 1 | LoRA | 16 | 93.28 ± 0.73 | 93.01 ± 0.71 | 1.15 ± 0.22 | – | 1.04 | 4.25 | 0.64 | 10.46 | 3 |
 | Classification | ViT-B/16 | EuroSAT | 1 | Full fine-tuning | – | 92.70 ± 0.39 | 92.44 ± 0.44 | 2.25 ± 0.42 | – | 100.00 | 5.90 | 0.74 | 9.55 | 3 |
@@ -48,6 +60,19 @@ Mean ± standard deviation over seeds. Accuracy or mAP: top-1 accuracy (classifi
 
 | Task | Model | Dataset | Data (%) | Method | Learning rate | Validation accuracy or mAP (%) | Test accuracy or mAP (%) | Forgetting (pts) | Selected | Time per epoch (s) | Training time per run (min) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Classification | ResNet-50 | Cats vs dogs (Oxford Pets) | 1 | Linear probe | 0.001 | 96.20 | 96.24 | -0.03 |  | – | 1.20 |
+| Classification | ResNet-50 | Cats vs dogs (Oxford Pets) | 1 | Linear probe | 0.003 | 97.83 | 97.19 | 0.02 |  | – | 0.96 |
+| Classification | ResNet-50 | Cats vs dogs (Oxford Pets) | 1 | Linear probe | 0.01 | 98.73 | 97.90 | 0.00 |  | – | 1.01 |
+| Classification | ResNet-50 | Cats vs dogs (Oxford Pets) | 1 | Linear probe | 0.03 | 99.28 | 98.56 | 0.02 | yes | – | 0.98 |
+| Classification | ResNet-50 | Cats vs dogs (Oxford Pets) | 1 | LoRA | 0.0003 | 95.65 | 94.06 | 35.73 |  | 0.56 | 11.96 |
+| Classification | ResNet-50 | Cats vs dogs (Oxford Pets) | 1 | LoRA | 0.001 | 98.19 | 96.70 | 30.96 |  | 0.65 | 13.74 |
+| Classification | ResNet-50 | Cats vs dogs (Oxford Pets) | 1 | LoRA | 0.003 | 98.73 | 98.04 | 24.66 | yes | 0.70 | 14.32 |
+| Classification | ResNet-50 | Cats vs dogs (Oxford Pets) | 1 | LoRA | 0.01 | 97.10 | 96.70 | 34.66 |  | 0.28 | 6.21 |
+| Classification | ResNet-50 | Cats vs dogs (Oxford Pets) | 1 | Full fine-tuning | 3e-05 | 72.10 | 72.01 | 13.67 |  | 0.25 | 5.47 |
+| Classification | ResNet-50 | Cats vs dogs (Oxford Pets) | 1 | Full fine-tuning | 0.0001 | 88.77 | 87.44 | 16.22 |  | 0.24 | 5.27 |
+| Classification | ResNet-50 | Cats vs dogs (Oxford Pets) | 1 | Full fine-tuning | 0.0003 | 89.49 | 87.98 | 21.32 |  | 0.23 | 5.16 |
+| Classification | ResNet-50 | Cats vs dogs (Oxford Pets) | 1 | Full fine-tuning | 0.001 | 91.30 | 90.54 | 29.72 | yes | 0.23 | 5.26 |
+| Classification | ResNet-50 | Cats vs dogs (Oxford Pets) | 1 | Full fine-tuning | 0.003 | 87.14 | 85.80 | 48.45 |  | 0.22 | 5.14 |
 | Classification | ResNet-50 | EuroSAT | 1 | Linear probe | 0.001 | 84.04 | 83.83 | 0.02 |  | – | 1.08 |
 | Classification | ResNet-50 | EuroSAT | 1 | Linear probe | 0.003 | 86.52 | 86.56 | -0.02 |  | – | 0.75 |
 | Classification | ResNet-50 | EuroSAT | 1 | Linear probe | 0.01 | 86.74 | 86.15 | 0.02 | yes | – | 0.70 |
@@ -74,6 +99,18 @@ Mean ± standard deviation over seeds. Accuracy or mAP: top-1 accuracy (classifi
 | Classification | ResNet-50 | Flowers-102 | 100 | Full fine-tuning | 0.0003 | 88.43 | 85.15 | 28.37 |  | 2.42 | 2.19 |
 | Classification | ResNet-50 | Flowers-102 | 100 | Full fine-tuning | 0.001 | 91.86 | 89.33 | 35.12 | yes | 2.29 | 2.07 |
 | Classification | ResNet-50 | Flowers-102 | 100 | Full fine-tuning | 0.003 | 91.47 | 89.87 | 56.62 |  | 2.17 | 1.92 |
+| Classification | ViT-B/16 | Cats vs dogs (Oxford Pets) | 1 | Linear probe | 0.001 | 96.74 | 96.38 | 0.00 |  | – | 0.94 |
+| Classification | ViT-B/16 | Cats vs dogs (Oxford Pets) | 1 | Linear probe | 0.003 | 97.28 | 97.11 | 0.00 |  | – | 0.84 |
+| Classification | ViT-B/16 | Cats vs dogs (Oxford Pets) | 1 | Linear probe | 0.01 | 97.46 | 97.52 | 0.06 | yes | – | 0.98 |
+| Classification | ViT-B/16 | Cats vs dogs (Oxford Pets) | 1 | Linear probe | 0.03 | 97.46 | 97.77 | 0.00 |  | – | 1.02 |
+| Classification | ViT-B/16 | Cats vs dogs (Oxford Pets) | 1 | LoRA | 0.0003 | 99.82 | 99.32 | 0.86 | yes | 0.54 | 13.03 |
+| Classification | ViT-B/16 | Cats vs dogs (Oxford Pets) | 1 | LoRA | 0.001 | 99.82 | 99.45 | 1.08 |  | 0.45 | 10.86 |
+| Classification | ViT-B/16 | Cats vs dogs (Oxford Pets) | 1 | LoRA | 0.003 | 99.82 | 99.43 | 3.90 |  | 0.37 | 8.47 |
+| Classification | ViT-B/16 | Cats vs dogs (Oxford Pets) | 1 | LoRA | 0.01 | 99.46 | 99.54 | 3.48 |  | 0.47 | 11.17 |
+| Classification | ViT-B/16 | Cats vs dogs (Oxford Pets) | 1 | Full fine-tuning | 3e-06 | 98.37 | 97.36 | 0.58 |  | 0.61 | 13.43 |
+| Classification | ViT-B/16 | Cats vs dogs (Oxford Pets) | 1 | Full fine-tuning | 1e-05 | 98.73 | 98.20 | 1.71 |  | 0.57 | 12.23 |
+| Classification | ViT-B/16 | Cats vs dogs (Oxford Pets) | 1 | Full fine-tuning | 3e-05 | 99.09 | 98.28 | 13.33 | yes | 0.55 | 11.87 |
+| Classification | ViT-B/16 | Cats vs dogs (Oxford Pets) | 1 | Full fine-tuning | 0.0001 | 98.91 | 98.17 | 2.85 |  | 0.52 | 11.21 |
 | Classification | ViT-B/16 | EuroSAT | 1 | Linear probe | 0.001 | 87.41 | 88.31 | 0.00 |  | – | 0.99 |
 | Classification | ViT-B/16 | EuroSAT | 1 | Linear probe | 0.003 | 88.26 | 88.91 | 0.00 | yes | – | 0.75 |
 | Classification | ViT-B/16 | EuroSAT | 1 | Linear probe | 0.01 | 87.56 | 88.48 | 0.00 |  | – | 0.73 |
